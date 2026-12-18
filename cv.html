@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Trần Ngọc Minh Thông — Full-stack Developer CV</title>
-<meta name="description" content="Full-stack developer, 4+ years: backend (Laravel, Node.js, MySQL), frontend (React, Vue, TypeScript), mobile (Flutter), web administration &amp; DevOps (Linux VPS, Nginx, Docker, CI/CD), AI-assisted engineering with Claude Code and Cursor." />
+<meta name="description" content="Full-stack developer, 4+ years: backend (Laravel, Node.js, MySQL), frontend (React, Vue, TypeScript), mobile (Flutter, Android/iOS native), web administration &amp; DevOps (Linux VPS, Nginx, Docker, CI/CD), AI-assisted engineering with Claude Code and Cursor." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -296,6 +296,9 @@
     padding: 2px 7px; border-radius: 5px;
   }
 
+  .impact-chip.scale { color: var(--muted); background: var(--surface); border-color: var(--line); }
+  .impact-label { font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.08em; align-self: center; }
+
   /* Print button */
   .print-bar {
     text-align: center;
@@ -397,6 +400,7 @@
     .proj-desc { font-size: 10px; line-height: 1.4; }
     .proj-impact { margin-top: 5px; }
     .impact-chip { font-size: 8.5px; padding: 1px 5px; }
+    .impact-label { font-size: 7.5px; }
 
     /* Keep small blocks together; let big sections flow */
     .proj-item, .skill-group { break-inside: avoid; page-break-inside: avoid; }
@@ -433,16 +437,16 @@
       </div>
       <div class="header-tagline">
         <span data-lang-en>
-          Full-stack developer who ships production software end to end — backend, frontend, mobile and the servers it runs on.
-          At Nasys I own a 19-domain multi-tenant Laravel backend (698 use cases, 935 tests) and the ~777K-line Flutter POS client it serves.
-          Before that, 3 years of React / Vue / TypeScript / Node.js SaaS, B2B portals and eCommerce, plus hosting, VPS, DNS and CI/CD administration.
-          Daily AI-assisted workflow with Claude Code and Cursor — AI drafts, I design and review.
+          Full-stack developer (backend, frontend, mobile) who ships production software and supports it on real devices.
+          On the Nasys restaurant POS/ERP team I wrote the Flutter app's Android (Java) and iOS (Swift) native layer, its ESC/POS printing stack and background print mode, and designed the Laravel backend's domain architecture and money/stock locking.
+          Before that, 3 years as main developer on React / Vue / TypeScript / Node.js SaaS, B2B portals and eCommerce, plus VPS, DNS and CI/CD.
+          AI-assisted daily with Claude Code and Cursor — AI drafts, I design and review.
         </span>
         <span data-lang-vi>
-          Lập trình viên full-stack ship phần mềm production trọn vẹn — backend, frontend, mobile và cả server chạy nó.
-          Tại Nasys tôi own Laravel backend multi-tenant 19 domain (698 usecase, 935 test) và Flutter POS client ~777K dòng mà nó phục vụ.
-          Trước đó là 3 năm React / Vue / TypeScript / Node.js cho SaaS, portal B2B và eCommerce, kèm quản trị hosting, VPS, DNS và CI/CD.
-          Quy trình AI-assisted hằng ngày với Claude Code và Cursor — AI draft, tôi thiết kế và review.
+          Lập trình viên full-stack (backend, frontend, mobile) ship phần mềm production và hỗ trợ nó trên thiết bị thật.
+          Trong team POS/ERP nhà hàng tại Nasys, tôi viết lớp native Android (Java) và iOS (Swift), hệ in ESC/POS và chế độ in chạy nền cho app Flutter; thiết kế kiến trúc domain và cơ chế khoá tiền/tồn kho cho backend Laravel.
+          Trước đó là 3 năm làm dev chính React / Vue / TypeScript / Node.js cho SaaS, portal B2B và eCommerce, kèm VPS, DNS và CI/CD.
+          Dùng AI hằng ngày với Claude Code và Cursor — AI draft, tôi thiết kế và review.
         </span>
       </div>
     </div>
@@ -521,10 +525,15 @@
             <span class="skill-tag hot">Flutter</span>
             <span class="skill-tag hot">Dart</span>
             <span class="skill-tag hot">Riverpod</span>
-            <span class="skill-tag">Clean Architecture</span>
-            <span class="skill-tag">Retrofit / Dio</span>
+            <span class="skill-tag hot">Platform channels · Java / Swift</span>
+            <span class="skill-tag">App lifecycle</span>
+            <span class="skill-tag">Foreground Service</span>
+            <span class="skill-tag">Isolates</span>
+            <span class="skill-tag">Flutter DevTools</span>
+            <span class="skill-tag">CoreBluetooth / USB / Serial</span>
             <span class="skill-tag">ESC/POS printing</span>
-            <span class="skill-tag">BLE / USB / Serial</span>
+            <span class="skill-tag">Clean Architecture</span>
+            <span class="skill-tag">Play Store / App Store release</span>
             <span class="skill-tag">FCM</span>
           </div>
         </div>
@@ -638,11 +647,10 @@
       <div class="cv-section">
         <div class="section-label"><span data-lang-en>Highlights</span><span data-lang-vi>Điểm nổi bật</span></div>
         <ul class="exp-bullets">
-          <li><span data-lang-en><strong>Backend:</strong> restructured a God-Controller Laravel codebase into a 19-domain modular monolith — 698 use cases, 5 API surfaces, database-per-tenant, 608-key RBAC, strangler migration to API v2 (~716 routes); tests 251 → 935.</span><span data-lang-vi><strong>Backend:</strong> tái cấu trúc Laravel God-Controller thành modular monolith 19 domain — 698 usecase, 5 API surface, database-per-tenant, RBAC 608 quyền, strangler migration sang API v2 (~716 route); test 251 → 935.</span></li>
-          <li><span data-lang-en><strong>Frontend:</strong> built React + TypeScript products end to end — a Shopify video-commerce SaaS (widget builder, embed SDK, analytics) and a 10-module B2B portal (RBAC hook, Socket.IO realtime, Excel import, i18n); Vue admin dashboards.</span><span data-lang-vi><strong>Frontend:</strong> xây sản phẩm React + TypeScript end-to-end — SaaS video-commerce Shopify (widget builder, embed SDK, analytics) và portal B2B 10 module (hook RBAC, realtime Socket.IO, import Excel, i18n); admin dashboard Vue.</span></li>
-          <li><span data-lang-en><strong>Mobile:</strong> lead on a ~777K-line Flutter POS/ERP client — Clean Architecture, 24 + 15 modules, Riverpod code-gen, hand-rolled ESC/POS stack with 5 printer drivers, Android / iOS / web.</span><span data-lang-vi><strong>Mobile:</strong> lead Flutter POS/ERP client ~777K dòng — Clean Architecture, 24 + 15 module, Riverpod code-gen, hệ in ESC/POS tự viết với 5 driver máy in, Android / iOS / web.</span></li>
+          <li><span data-lang-en><strong>Mobile:</strong> wrote the Android (Java) and iOS (Swift / CoreBluetooth) native layer for USB, BLE, serial and Sunmi/iMin hardware; lifecycle-aware resources (camera, Foreground Service, wakelock); profiled on low-end POS terminals and moved image work off the UI thread — receipt decode <strong>1.0 s → 0.2 s</strong>; build, release and on-site debugging.</span><span data-lang-vi><strong>Mobile:</strong> viết lớp native Android (Java) và iOS (Swift / CoreBluetooth) cho phần cứng USB, BLE, serial, Sunmi/iMin; quản lý tài nguyên theo lifecycle (camera, Foreground Service, wakelock); profile trên máy POS cấu hình yếu và đưa xử lý ảnh khỏi UI thread — decode hoá đơn <strong>1,0 s → 0,2 s</strong>; tự build, phát hành và debug tại quán.</span></li>
+          <li><span data-lang-en><strong>Backend:</strong> designed the team's 19-domain modular-monolith architecture and the zero-change strangler plan to API v2; personally ported legacy domains, merged a separate HRM app and wrote the money-flow / stock locking.</span><span data-lang-vi><strong>Backend:</strong> thiết kế kiến trúc modular monolith 19 domain và kế hoạch strangler sang API v2 không sửa code cũ cho team; tự port các domain cũ, gộp app HRM riêng và viết cơ chế khoá luồng tiền / tồn kho.</span></li>
+          <li><span data-lang-en><strong>Frontend:</strong> main developer (frontend + backend) of three Appif AI products — a Shopify video-commerce SaaS (widget builder, embed SDK, analytics) and a 10-module React + TypeScript B2B portal (RBAC hook, Socket.IO realtime, Excel import, i18n).</span><span data-lang-vi><strong>Frontend:</strong> dev chính (frontend + backend) của ba sản phẩm Appif AI — SaaS video-commerce Shopify (widget builder, embed SDK, analytics) và portal B2B React + TypeScript 10 module (hook RBAC, realtime Socket.IO, import Excel, i18n).</span></li>
           <li><span data-lang-en><strong>Web admin &amp; DevOps:</strong> Linux VPS with Nginx / Apache and SSL, Docker, GitHub Actions CI/CD; cPanel hosting, domains, DNS and business email; WordPress / Shopify administration with SEO and Google Analytics.</span><span data-lang-vi><strong>Quản trị web &amp; DevOps:</strong> VPS Linux với Nginx / Apache và SSL, Docker, CI/CD GitHub Actions; hosting cPanel, domain, DNS và email doanh nghiệp; quản trị WordPress / Shopify kèm SEO và Google Analytics.</span></li>
-          <li><span data-lang-en><strong>AI &amp; automation:</strong> daily Claude Code + Cursor workflow (spec → scaffold → human review), prompt engineering and AI automation.</span><span data-lang-vi><strong>AI &amp; tự động hoá:</strong> quy trình Claude Code + Cursor hằng ngày (spec → scaffold → người review), prompt engineering và tự động hoá bằng AI.</span></li>
         </ul>
       </div>
 
@@ -669,14 +677,16 @@
             <span class="stack-badge">PHPUnit</span>
           </div>
           <ul class="exp-bullets">
-            <li><span data-lang-en>Own both the Laravel backend and the Flutter client of a multi-tenant, multi-branch <strong>restaurant POS/ERP</strong> (ordering, payments, kitchen tickets, inventory, HRM, tax) running on counter tablets, Sunmi/iMin handhelds and web.</span><span data-lang-vi>Own cả Laravel backend lẫn Flutter client của hệ <strong>POS/ERP nhà hàng</strong> multi-tenant, đa chi nhánh (gọi món, thanh toán, phiếu bếp, kho, HRM, thuế) chạy trên tablet quầy, máy cầm tay Sunmi/iMin và web.</span></li>
-            <li><span data-lang-en>Migrated a 99K-line Flutter monolith to <strong>Clean Architecture + feature-first</strong>: 24 feature + 15 shared modules, 440 use cases, 246 entities, 611 API endpoints, all DI/state on code-generated Riverpod; 325 test files. Wrote the 1,236-line architecture standard the team — and the AI agent — build against.</span><span data-lang-vi>Chuyển monolith Flutter 99K dòng sang <strong>Clean Architecture + feature-first</strong>: 24 feature + 15 shared module, 440 usecase, 246 entity, 611 API endpoint, toàn bộ DI/state bằng Riverpod code-gen; 325 file test. Viết tài liệu chuẩn kiến trúc 1.236 dòng cho cả team — và AI agent — tuân theo.</span></li>
-            <li><span data-lang-en>Built the <strong>ESC/POS printing stack</strong> from scratch: 5 hardware drivers (LAN / Bluetooth / USB / Sunmi / iMin), 11 receipt builders, a Vietnamese-diacritics rasterizer for thermal heads, and a per-printer FIFO queue that runs printers in parallel without a failed job deadlocking the rest.</span><span data-lang-vi>Tự xây <strong>hệ thống in ESC/POS</strong> từ đầu: 5 driver phần cứng (LAN / Bluetooth / USB / Sunmi / iMin), 11 builder hoá đơn, bộ rasterize tiếng Việt có dấu cho máy in nhiệt, và print queue FIFO theo từng máy in — chạy song song mà một job lỗi không làm kẹt máy khác.</span></li>
-            <li><span data-lang-en>Integrated POS peripherals — digital scales, fingerprint clock-in, serial QR-payment box, customer-facing secondary display — plus Socket.IO realtime with event de-duplication across overlapping channels and FCM push.</span><span data-lang-vi>Tích hợp thiết bị ngoại vi POS — cân điện tử, máy chấm công vân tay, hộp QR payment qua cổng serial, màn hình phụ hướng khách — cùng realtime Socket.IO có khử trùng lặp sự kiện giữa các kênh chồng lấn và FCM push.</span></li>
-            <li><span data-lang-en>Designed <strong>Proportional Canvas Scaling</strong> (scale the POS layout uniformly instead of reflowing it, so cashiers keep muscle memory across devices); cut cart-tap rebuilds of a 100+ item grid by isolating CartState behind ChangeNotifier/ValueNotifier + RepaintBoundary.</span><span data-lang-vi>Thiết kế <strong>Proportional Canvas Scaling</strong> (scale đồng tỉ lệ bố cục POS thay vì reflow, để thu ngân giữ thói quen thao tác trên mọi thiết bị); cắt rebuild lưới 100+ món khi thao tác giỏ hàng bằng cách cô lập CartState qua ChangeNotifier/ValueNotifier + RepaintBoundary.</span></li>
-            <li><span data-lang-en><strong>Backend:</strong> restructured a God-Controller codebase (CartController: 7,388 lines / 53 methods) into a <strong>19-domain modular monolith</strong>, 698 use cases, one Action serving all 5 API surfaces; strangler migration to API v2 (17/17 domains, ~716 routes) with zero changes to legacy code or schema; merged a separate HRM app in 9 porting waves.</span><span data-lang-vi><strong>Backend:</strong> tái cấu trúc codebase God-Controller (CartController: 7.388 dòng / 53 method) thành <strong>modular monolith 19 domain</strong>, 698 usecase, một Action phục vụ cả 5 API surface; strangler migration sang API v2 (17/17 domain, ~716 route) không sửa code hay schema cũ; sáp nhập app HRM riêng qua 9 đợt port.</span></li>
-            <li><span data-lang-en>Hardened money-flow and stock concurrency with single-write-point Actions, claim mutexes, <code>lockForUpdate</code> and cache locks; grew the backend test suite from 251 to <strong>935 tests</strong>.</span><span data-lang-vi>Gia cố concurrency luồng tiền và tồn kho bằng Action single-write-point, claim mutex, <code>lockForUpdate</code> và cache lock; nâng test suite backend từ 251 lên <strong>935 test</strong>.</span></li>
-            <li><span data-lang-en><strong>AI workflow:</strong> used Claude Code to scaffold feature modules and port legacy controllers against the written standard, one reviewed pull request per wave; used it to audit the legacy codebase (found <code>SysParameter::all()</code> duplicated across 22 controllers and 3 forked <code>worktable()</code> copies, 2 of them computing overnight shifts wrong) and to draft tests I verified by hand.</span><span data-lang-vi><strong>Quy trình AI:</strong> dùng Claude Code scaffold feature module và port controller cũ theo chuẩn đã viết, mỗi đợt một pull request được review; dùng để audit codebase cũ (phát hiện <code>SysParameter::all()</code> lặp ở 22 controller và 3 bản <code>worktable()</code> fork, 2 bản tính sai ca qua đêm) và draft test tôi kiểm tra lại bằng tay.</span></li>
+            <li><span data-lang-en><strong>Context:</strong> team member on a multi-tenant, multi-branch <strong>restaurant POS/ERP</strong> (ordering, payments, kitchen tickets, inventory, HRM, tax) running on counter tablets, Sunmi/iMin handhelds and web — codebase ~777K lines Dart + 19-domain Laravel. I work on both the Flutter client and the backend; my own work below.</span><span data-lang-vi><strong>Bối cảnh:</strong> thành viên team phát triển <strong>POS/ERP nhà hàng</strong> multi-tenant, đa chi nhánh (gọi món, thanh toán, phiếu bếp, kho, HRM, thuế) chạy trên tablet quầy, máy cầm tay Sunmi/iMin và web — codebase ~777K dòng Dart + Laravel 19 domain. Tôi làm cả Flutter client lẫn backend; phần dưới là việc tôi trực tiếp làm.</span></li>
+            <li><span data-lang-en><strong>Native integration:</strong> wrote the platform layer behind a MethodChannel — Android Java USB printer driver (picks printer-class or vendor-specific 0xFF bulk endpoints, queries paper status with <code>DLE EOT 4</code> before sending a ticket), serial AT-command driver for the TingBox QR speaker, Sunmi/iMin SDK calls; iOS Swift CoreBluetooth writer (150-byte packets, 10 s stall watchdog, status codes so a partial print is never re-sent as a duplicate).</span><span data-lang-vi><strong>Tích hợp native:</strong> viết lớp platform sau MethodChannel — driver máy in USB bằng Java trên Android (chọn interface class printer hoặc vendor-specific 0xFF có bulk endpoint, hỏi trạng thái giấy bằng <code>DLE EOT 4</code> trước khi gửi phiếu), driver serial lệnh AT cho loa QR TingBox, gọi SDK Sunmi/iMin; writer CoreBluetooth bằng Swift trên iOS (gói 150 byte, watchdog 10 s, mã trạng thái để phiếu in dở không bị gửi lại thành in trùng).</span></li>
+            <li><span data-lang-en><strong>Lifecycle &amp; background:</strong> built Print Center host mode, where one device prints for the whole restaurant — Android Foreground Service (<code>connectedDevice</code>, START_NOT_STICKY, stops with the task), wakelock and a once-per-session battery-optimisation prompt; iOS has no valid background mode for this, so it runs as a foreground kiosk. The face clock-in camera stops its image stream and releases on pause, then reopens on resume.</span><span data-lang-vi><strong>Lifecycle &amp; chạy nền:</strong> xây chế độ Print Center host, một máy in cho cả nhà hàng — Foreground Service Android (<code>connectedDevice</code>, START_NOT_STICKY, dừng theo task), wakelock và xin miễn tối ưu pin tối đa 1 lần mỗi phiên; iOS không có chế độ chạy nền hợp lệ cho việc này nên chạy dạng kiosk foreground. Camera chấm công khuôn mặt dừng image stream và giải phóng khi pause, mở lại khi resume.</span></li>
+            <li><span data-lang-en><strong>Performance &amp; profiling:</strong> profiled with DevTools on low-end POS terminals; moved receipt PNG decode to the Flutter engine and resize / ESC/POS encoding to <code>Isolate.run</code> (<strong>1.0 s → 0.2 s</strong> per receipt image); moved serial port probing that froze the UI onto a background executor, posting results back to the main thread.</span><span data-lang-vi><strong>Hiệu năng &amp; profiling:</strong> profile bằng DevTools trên máy POS cấu hình yếu; chuyển decode PNG hoá đơn sang engine Flutter và resize / encode ESC/POS sang <code>Isolate.run</code> (<strong>1,0 s → 0,2 s</strong> mỗi ảnh hoá đơn); chuyển việc dò cổng serial từng làm đơ UI sang executor nền, trả kết quả về main thread.</span></li>
+            <li><span data-lang-en><strong>Printing stack:</strong> built from scratch — 5 drivers (LAN / Bluetooth / USB / Sunmi / iMin), 11 receipt builders, a Vietnamese-diacritics rasterizer for thermal heads, and a per-printer FIFO queue so a failed job never blocks the other printers.</span><span data-lang-vi><strong>Hệ in:</strong> tự xây từ đầu — 5 driver (LAN / Bluetooth / USB / Sunmi / iMin), 11 builder hoá đơn, bộ rasterize tiếng Việt có dấu cho máy in nhiệt, và queue FIFO theo từng máy in để một job lỗi không chặn máy khác.</span></li>
+            <li><span data-lang-en><strong>Architecture, peripherals, realtime:</strong> migrated the 99K-line monolith to Clean Architecture + feature-first on Riverpod code-gen with the team, and wrote the 1,236-line architecture standard it builds against; integrated scales, fingerprint clock-in and the customer display; Socket.IO with event de-duplication across overlapping channels; FCM push.</span><span data-lang-vi><strong>Kiến trúc, ngoại vi, realtime:</strong> cùng team chuyển monolith 99K dòng sang Clean Architecture + feature-first trên Riverpod code-gen, và viết tài liệu chuẩn kiến trúc 1.236 dòng cho team làm theo; tích hợp cân điện tử, máy chấm công vân tay, màn hình phụ hướng khách; Socket.IO khử trùng lặp sự kiện giữa các kênh chồng lấn; FCM push.</span></li>
+            <li><span data-lang-en><strong>Release &amp; operations:</strong> build and publish Android / iOS releases, including the Play Core in-app update prompt; debug printer, Sunmi/iMin and weak-network issues on restaurant devices, on site and remotely.</span><span data-lang-vi><strong>Phát hành &amp; vận hành:</strong> build và phát hành bản Android / iOS, kèm nhắc cập nhật trong app qua Play Core; debug lỗi máy in, Sunmi/iMin và mạng yếu trên thiết bị của nhà hàng, tại chỗ và từ xa.</span></li>
+            <li><span data-lang-en><strong>Backend architecture:</strong> designed the 19-domain modular monolith (one Action serves all 5 API surfaces) and the strangler path to API v2 with zero changes to legacy code or schema; ported legacy God-Controller domains (CartController: 7,388 lines) into use cases + tests; merged a separate HRM app in 9 waves, consolidating 3 forked <code>worktable()</code> copies, 2 of which computed overnight shifts wrong.</span><span data-lang-vi><strong>Kiến trúc backend:</strong> thiết kế modular monolith 19 domain (một Action phục vụ cả 5 API surface) và lộ trình strangler sang API v2 không sửa code hay schema cũ; port các domain God-Controller cũ (CartController: 7.388 dòng) sang usecase + test; gộp app HRM riêng qua 9 đợt, hợp nhất 3 bản <code>worktable()</code> fork, trong đó 2 bản tính sai ca qua đêm.</span></li>
+            <li><span data-lang-en><strong>Money &amp; stock concurrency:</strong> wrote the locking for payments, cash fund and stock — single-write-point Actions, claim mutexes against double-apply, <code>lockForUpdate</code> and <code>Cache::lock</code>.</span><span data-lang-vi><strong>Concurrency tiền &amp; kho:</strong> viết cơ chế khoá cho thanh toán, quỹ tiền mặt và tồn kho — Action single-write-point, claim mutex chống áp dụng 2 lần, <code>lockForUpdate</code> và <code>Cache::lock</code>.</span></li>
+            <li><span data-lang-en><strong>AI workflow:</strong> Claude Code scaffolds modules and ports legacy controllers against the written standard, one reviewed PR per wave, and drafts tests whose assertions I verify; native, printing and money/stock code is hand-written.</span><span data-lang-vi><strong>Quy trình AI:</strong> Claude Code scaffold module và port controller cũ theo chuẩn đã viết, mỗi đợt một PR được review, và draft test để tôi kiểm tra assertion; code native, in ấn, tiền/kho viết tay.</span></li>
           </ul>
         </div>
 
@@ -685,7 +695,7 @@
             <div class="exp-role"><span data-lang-en>Full-stack Web Developer</span><span data-lang-vi>Lập trình viên Full-stack Web</span></div>
             <div class="exp-period">01/2025 — 01/2026</div>
           </div>
-          <div class="exp-company"><span data-lang-en>Appif AI · Contract</span><span data-lang-vi>Appif AI · Hợp đồng</span></div>
+          <div class="exp-company"><span data-lang-en>Appif AI · Contract · Main developer, frontend + backend</span><span data-lang-vi>Appif AI · Hợp đồng · Dev chính, frontend + backend</span></div>
           <div class="exp-stack">
             <span class="stack-badge">React</span>
             <span class="stack-badge">Node.js</span>
@@ -750,10 +760,8 @@
       <div class="cv-section">
         <div class="section-label"><span data-lang-en>AI-assisted engineering</span><span data-lang-vi>AI-assisted engineering</span></div>
         <ul class="exp-bullets">
-          <li><span data-lang-en><strong>Context first:</strong> architecture rules live in CLAUDE.md / .cursorrules, so Claude Code and Cursor follow the same standard the team reads.</span><span data-lang-vi><strong>Context trước:</strong> luật kiến trúc nằm trong CLAUDE.md / .cursorrules, nên Claude Code và Cursor theo cùng một chuẩn mà team đọc.</span></li>
-          <li><span data-lang-en><strong>Spec → scaffold → review:</strong> I write the spec per feature or domain, the agent scaffolds or ports against a template, every wave ships as a pull request I read line by line. AI drafts tests; I own the assertions.</span><span data-lang-vi><strong>Spec → scaffold → review:</strong> tôi viết spec theo feature/domain, agent scaffold hoặc port theo mẫu, mỗi đợt là một pull request tôi đọc từng dòng. AI draft test; tôi chịu trách nhiệm assertion.</span></li>
-          <li><span data-lang-en><strong>Clear boundaries:</strong> money flow, stock, locks, printer drivers and hardware are hand-written, tested on real devices and 100% human-reviewed. AI is a strong junior, not a decision maker.</span><span data-lang-vi><strong>Ranh giới rõ:</strong> luồng tiền, tồn kho, lock, driver máy in và phần cứng viết tay, test trên thiết bị thật, review tay 100%. AI là một junior giỏi, không phải người ra quyết định.</span></li>
-          <li><span data-lang-en><strong>Prompt engineering &amp; automation:</strong> structured, reusable prompts and AI automation workflows for repetitive work — docs, data clean-up, i18n sets, boilerplate.</span><span data-lang-vi><strong>Prompt engineering &amp; tự động hoá:</strong> prompt có cấu trúc, tái sử dụng được và workflow tự động hoá bằng AI cho việc lặp lại — tài liệu, làm sạch dữ liệu, bộ i18n, boilerplate.</span></li>
+          <li><span data-lang-en><strong>Context first, spec → scaffold → review:</strong> architecture rules live in CLAUDE.md / .cursorrules; I write the spec, the agent scaffolds against it, and every wave ships as a PR I read line by line. AI drafts tests; I own the assertions.</span><span data-lang-vi><strong>Context trước, spec → scaffold → review:</strong> luật kiến trúc nằm trong CLAUDE.md / .cursorrules; tôi viết spec, agent scaffold theo đó, mỗi đợt là một PR tôi đọc từng dòng. AI draft test; tôi chịu trách nhiệm assertion.</span></li>
+          <li><span data-lang-en><strong>Clear boundaries:</strong> money flow, stock, locks, native code and printer drivers are hand-written and tested on real devices. Structured prompts and AI automation for repetitive work — docs, data clean-up, i18n, boilerplate.</span><span data-lang-vi><strong>Ranh giới rõ:</strong> luồng tiền, tồn kho, lock, code native và driver máy in viết tay, test trên thiết bị thật. Prompt có cấu trúc và tự động hoá bằng AI cho việc lặp lại — tài liệu, làm sạch dữ liệu, i18n, boilerplate.</span></li>
         </ul>
       </div>
 
@@ -763,59 +771,35 @@
 
         <div class="proj-item">
           <div class="proj-title"><span data-lang-en>OrderTable — Multi-tenant POS/ERP Backend</span><span data-lang-vi>OrderTable — Backend POS/ERP multi-tenant</span></div>
-          <div class="proj-sub"><span data-lang-en>Backend lead · Nasys · 2026</span><span data-lang-vi>Backend lead · Nasys · 2026</span></div>
-          <div class="proj-stack">
-            <span class="stack-badge">Laravel</span>
-            <span class="stack-badge">PHP</span>
-            <span class="stack-badge">MySQL</span>
-            <span class="stack-badge">DDD</span>
-            <span class="stack-badge">Socket.IO</span>
-            <span class="stack-badge">PHPUnit</span>
-          </div>
-          <div class="proj-desc"><span data-lang-en>Pragmatic modular monolith: 19 self-contained domains, 698 use cases, 5 API surfaces sharing one business logic. Database-per-tenant with runtime connection swap, 608-key RBAC, custom Socket.IO broadcaster, FCM batch push, 6 e-invoice providers, VNPay/VietQR/mPOS.</span><span data-lang-vi>Pragmatic modular monolith: 19 domain độc lập, 698 usecase, 5 API surface dùng chung một business logic. Database-per-tenant với swap connection runtime, RBAC 608 quyền, Socket.IO broadcaster tự viết, FCM batch push, 6 nhà cung cấp hoá đơn điện tử, VNPay/VietQR/mPOS.</span></div>
+          <div class="proj-sub"><span data-lang-en>Backend developer, team project · Nasys · 2026</span><span data-lang-vi>Backend developer, dự án team · Nasys · 2026</span></div>
+          <div class="proj-desc"><span data-lang-en>Database-per-tenant, 608-key RBAC, 6 e-invoice providers, VNPay/VietQR/mPOS. <strong>My part:</strong> the domain architecture and API v2 strangler plan, legacy domain ports, the HRM merge, money/stock locking.</span><span data-lang-vi>Database-per-tenant, RBAC 608 quyền, 6 nhà cung cấp hoá đơn điện tử, VNPay/VietQR/mPOS. <strong>Phần của tôi:</strong> kiến trúc domain và kế hoạch strangler API v2, port domain cũ, gộp HRM, khoá tiền/tồn kho.</span></div>
           <div class="proj-impact">
-            <span class="impact-chip">19 domains</span>
-            <span class="impact-chip">698 use cases</span>
-            <span class="impact-chip">~716 routes</span>
-            <span class="impact-chip">935 tests</span>
+            <span class="impact-chip">9 HRM porting waves</span>
+            <span class="impact-chip">lockForUpdate · Cache::lock</span>
+            <span class="impact-label"><span data-lang-en>Codebase</span><span data-lang-vi>Codebase</span></span>
+            <span class="impact-chip scale">19 domains</span>
+            <span class="impact-chip scale">698 use cases</span>
+            <span class="impact-chip scale">~716 routes</span>
+            <span class="impact-chip scale">935 tests</span>
           </div>
         </div>
 
         <div class="proj-item">
           <div class="proj-title"><span data-lang-en>Order POS — Restaurant POS/ERP Client (Flutter)</span><span data-lang-vi>Order POS — Ứng dụng POS/ERP nhà hàng (Flutter)</span></div>
-          <div class="proj-sub"><span data-lang-en>Lead Flutter developer · Nasys · 2026</span><span data-lang-vi>Lead Flutter developer · Nasys · 2026</span></div>
-          <div class="proj-stack">
-            <span class="stack-badge">Flutter</span>
-            <span class="stack-badge">Dart</span>
-            <span class="stack-badge">Riverpod</span>
-            <span class="stack-badge">Retrofit / Dio</span>
-            <span class="stack-badge">ESC/POS</span>
-            <span class="stack-badge">Socket.IO</span>
-          </div>
-          <div class="proj-desc"><span data-lang-en>Multi-tenant, multi-branch POS on Android, iOS and web: ordering, payments, kitchen tickets, inventory, HRM, tax. Clean Architecture + feature-first, hand-rolled ESC/POS printing, deep peripheral integration.</span><span data-lang-vi>POS đa tenant, đa chi nhánh trên Android, iOS và web: gọi món, thanh toán, phiếu bếp, kho, HRM, thuế. Clean Architecture + feature-first, hệ in ESC/POS tự viết, tích hợp sâu thiết bị ngoại vi.</span></div>
+          <div class="proj-sub"><span data-lang-en>Flutter developer, team project · Nasys · 2026</span><span data-lang-vi>Flutter developer, dự án team · Nasys · 2026</span></div>
+          <div class="proj-desc"><span data-lang-en>Android, iOS and web. <strong>My part:</strong> the Java / Swift native layer, the ESC/POS printing stack, Print Center background mode, peripherals, performance on low-end terminals, releases and on-site support.</span><span data-lang-vi>Android, iOS và web. <strong>Phần của tôi:</strong> lớp native Java / Swift, hệ in ESC/POS, chế độ Print Center chạy nền, thiết bị ngoại vi, hiệu năng trên máy yếu, phát hành và hỗ trợ tại quán.</span></div>
           <div class="proj-impact">
-            <span class="impact-chip">~777K lines Dart</span>
-            <span class="impact-chip">24 + 15 modules</span>
-            <span class="impact-chip">440 use cases</span>
+            <span class="impact-chip">Java + Swift native</span>
+            <span class="impact-chip">Foreground Service</span>
+            <span class="impact-chip">Isolate decode 1.0 → 0.2 s</span>
             <span class="impact-chip">5 printer drivers</span>
-            <span class="impact-chip">325 test files</span>
-            <span class="impact-chip">5 locales</span>
+            <span class="impact-label"><span data-lang-en>Codebase</span><span data-lang-vi>Codebase</span></span>
+            <span class="impact-chip scale">~777K lines Dart</span>
+            <span class="impact-chip scale">24 + 15 modules</span>
+            <span class="impact-chip scale">325 test files</span>
           </div>
         </div>
 
-        <div class="proj-item">
-          <div class="proj-title"><span data-lang-en>SAFA Booking — Performer Marketplace (Flutter + Laravel)</span><span data-lang-vi>SAFA Booking — Nền tảng đặt lịch nghệ sĩ (Flutter + Laravel)</span></div>
-          <div class="proj-sub"><span data-lang-en>Full-stack · Eye Design Sydney · 2024</span><span data-lang-vi>Full-stack · Eye Design Sydney · 2024</span></div>
-          <div class="proj-stack">
-            <span class="stack-badge">Flutter</span>
-            <span class="stack-badge">Laravel</span>
-            <span class="stack-badge">Vue.js</span>
-            <span class="stack-badge">MySQL</span>
-            <span class="stack-badge">Stripe</span>
-            <span class="stack-badge">Firebase</span>
-          </div>
-          <div class="proj-desc"><span data-lang-en>Three-sided ecosystem: Flutter performer app, user booking app, Vue admin dashboard. Stripe escrow, Firebase real-time chat, server-side calendar conflict detection.</span><span data-lang-vi>Hệ sinh thái ba bên: app nghệ sĩ Flutter, app đặt lịch cho khách, admin dashboard Vue. Stripe escrow, chat real-time Firebase, kiểm tra xung đột lịch phía server.</span></div>
-        </div>
 
       </div>
 
