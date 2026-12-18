@@ -5,16 +5,16 @@ const { useState, useEffect, useRef, useCallback } = React;
 const PROFILE = {
   name: "Trần Ngọc Minh Thông",
   nameInitial: "T",
-  role: "Flutter Mobile & Full-stack Developer",
-  roleEn: "Flutter Mobile & Full-stack Developer",
+  role: "Full-stack Developer — Backend · Frontend · Mobile",
+  roleEn: "Full-stack Developer — Backend · Frontend · Mobile",
   location: "275 Quang Trung, Gò Vấp, HCM",
   locationShort: "Hồ Chí Minh, Việt Nam",
   email: "tranthng207@icloud.com",
   phone: "0394 097 349",
   github: "https://github.com/TranNgocMinhThong",
   linkedin: "https://www.linkedin.com/in/thong-tran-572488319/",
-  bio_vi: "Tôi là Flutter Mobile Developer với nền tảng full-stack 4+ năm (Laravel, Vue, React, Node). Từ đầu 2026 tại Nasys, tôi xây POS/ERP cho ngành F&B trên Flutter — ứng dụng ~777K dòng Dart, Clean Architecture, hệ in ESC/POS và tích hợp phần cứng tự viết — đồng thời own luôn Laravel backend 19 domain phục vụ nó. Làm việc hằng ngày với AI agent (Claude Code, Cursor) theo quy trình: AI draft, tôi thiết kế và review.",
-  bio_en: "Flutter mobile developer with a 4+ year full-stack background (Laravel, Vue, React, Node). Since early 2026 at Nasys I've been building an F&B POS/ERP in Flutter — a ~777K-line Dart app on Clean Architecture with a hand-rolled ESC/POS printing stack and hardware integrations — while also owning the 19-domain Laravel backend behind it. I work daily with AI agents (Claude Code, Cursor): AI drafts, I design and review.",
+  bio_vi: "Tôi là Full-stack Developer 4+ năm, làm trọn cả ba tầng: Backend (Laravel, Node.js, MySQL), Frontend (React, Vue, TypeScript) và Mobile (Flutter). Từ đầu 2026 tại Nasys, tôi own Laravel backend 19 domain multi-tenant và Flutter POS client ~777K dòng cho ngành F&B. Tôi cũng tự quản trị hạ tầng web — VPS Linux, Nginx/Apache, Docker, CI/CD GitHub Actions, hosting, domain, DNS, email — và làm việc hằng ngày với AI (Claude Code, Cursor): AI draft, tôi thiết kế và review.",
+  bio_en: "Full-stack developer with 4+ years across all three layers: backend (Laravel, Node.js, MySQL), frontend (React, Vue, TypeScript) and mobile (Flutter). Since early 2026 at Nasys I own a 19-domain multi-tenant Laravel backend and the ~777K-line Flutter POS client for F&B. I also run the web infrastructure myself — Linux VPS, Nginx/Apache, Docker, GitHub Actions CI/CD, hosting, domains, DNS and email — and work daily with AI (Claude Code, Cursor): AI drafts, I design and review.",
   years: "4+",
   shipped: "6",
   companies: "4"
@@ -22,8 +22,44 @@ const PROFILE = {
 
 const PROJECTS = [
 {
-  id: "orderpos",
+  id: "ordertable",
+  area: "Backend",
   n: "01",
+  title: "OrderTable",
+  subtitle: "Backend POS/ERP multi-tenant — Laravel modular monolith",
+  subtitleEn: "Multi-tenant POS/ERP backend — Laravel modular monolith",
+  year: "2026",
+  role: "Backend lead — DDD domain design, strangler migration, API v2, concurrency",
+  stack: ["Laravel", "PHP", "MySQL", "Socket.IO", "FCM", "PHPUnit"],
+  cover: null,
+  accent: "#0e7490",
+  tagline: "19 domain, 698 usecase, 5 API surface dùng chung một business logic. Database-per-tenant, RBAC 608 quyền.",
+  detail: {
+    problem_vi: "Hệ cũ là God Controller điển hình — riêng CartController đã 7.388 dòng với 53 public method, và còn tồn tại hai bản song song; `SysParameter::all()` bị copy-paste ở 22 controller. Mỗi vai trò (admin, thu ngân, phục vụ, bếp) lại có một bản controller riêng làm cùng một việc, nên mọi thay đổi nghiệp vụ phải sửa ở nhiều nơi. Song song đó là một app HRM/ERP hoàn toàn tách biệt cần sáp nhập vào.",
+    problem_en: "The legacy system was a textbook God Controller — CartController alone ran 7,388 lines across 53 public methods, and two parallel copies of it existed; `SysParameter::all()` was copy-pasted across 22 controllers. Each role (admin, cashier, waiter, kitchen) had its own controller doing the same job, so any business change had to be made in several places. On top of that, a fully separate HRM/ERP app needed to be merged in.",
+    solution_vi: "Tái cấu trúc thành Pragmatic Modular Monolith theo hướng DDD: 19 domain (Catalog, Order, Payment, Inventory, Finance, Printing, Attendance…), mỗi domain tự chứa Controller/Request/DTO/UseCase/Model/Resource/Policy/Event và route riêng. 698 UseCase theo chuẩn một class một hành động. Nguyên tắc one-Action-N-surfaces: cùng một business logic phục vụ 5 surface (admin/cashier/staff/kitchen/core), surface chỉ khác prefix, middleware và policy. API v2 xây song song theo strangler pattern với ràng buộc tuyệt đối không sửa code, route hay schema cũ — phủ kín 17/17 domain, ~716 route. Cross-domain chỉ được đọc, ghi phải qua Action của domain sở hữu hoặc qua event dispatch sau commit. Money-flow và tồn kho được bảo vệ bằng single write-point Action, claim mutex chống double-apply, lockForUpdate và Cache::lock trên row quỹ. Multi-tenant bằng database-per-company, swap connection runtime. Sáp nhập trọn app HRM qua 9 đợt port, 72+ endpoint, và hợp nhất 3 bản worktable() bị fork — trong đó phát hiện 2 bản tính sai ca qua đêm.",
+    solution_en: "Restructured into a pragmatic, DDD-leaning modular monolith: 19 domains (Catalog, Order, Payment, Inventory, Finance, Printing, Attendance…), each self-contained with its own controllers, requests, DTOs, use cases, models, resources, policies, events and routes. 698 use cases, one class per action. The one-Action-N-surfaces rule means a single piece of business logic serves all 5 surfaces (admin/cashier/staff/kitchen/core), which differ only in prefix, middleware and policy. API v2 was built alongside the legacy system as a strangler, under a hard no-change constraint on old code, routes and schema — now covering 17/17 domains and ~716 routes. Cross-domain access is read-only; writes go through the owning domain's Action or an after-commit event. Money flow and stock are guarded by single-write-point Actions, claim mutexes against double-apply, `lockForUpdate` and a `Cache::lock` on the cash-fund row. Multi-tenancy is database-per-company with a runtime connection swap. The separate HRM app was merged in over 9 porting waves and 72+ endpoints, including consolidating three forked `worktable()` implementations — two of which computed overnight shifts incorrectly.",
+    impact: [
+    ["19", "domain modules"],
+    ["698", "use cases"],
+    ["5", "API surfaces"],
+    ["608", "permission keys"],
+    ["935", "tests"]],
+
+    ai_vi: "Migration theo từng đợt (strangler): tôi viết spec cho từng domain — danh sách Action, DTO, policy, ràng buộc không sửa code cũ — rồi để Claude Code port controller cũ sang UseCase + Resource + test theo mẫu đã duyệt, mỗi đợt một pull request để review. AI cũng dùng để audit codebase cũ: quét ra `SysParameter::all()` copy-paste ở 22 controller và 3 bản `worktable()` bị fork, nhưng việc phát hiện 2 bản tính sai ca qua đêm và quyết định hợp nhất là của tôi. Test suite tăng từ 251 lên 935 nhờ AI sinh test draft từ spec, tôi kiểm tra lại từng assertion. Luồng tiền và tồn kho (lock, mutex) được viết và review tay 100%.",
+    ai_en: "The migration ran in strangler waves: for each domain I wrote the spec — Actions, DTOs, policies, the hard no-change rule on legacy code — then had Claude Code port the old controllers into UseCases + Resources + tests against an approved template, one pull request per wave for review. AI also helped audit the legacy codebase, surfacing `SysParameter::all()` copy-pasted across 22 controllers and three forked `worktable()` implementations — but spotting that two of them computed overnight shifts wrong, and deciding how to merge them, was my call. The test suite grew from 251 to 935 with AI drafting tests from the spec and me verifying every assertion. Money-flow and stock code (locks, mutexes) was written and reviewed by hand, 100%.",
+    decisions: [
+    ["One Action, N surfaces", "One Action, N surfaces", "Thay vì 5 controller cho 5 vai trò, một UseCase phục vụ admin/thu ngân/phục vụ/bếp/core; surface chỉ khác prefix, middleware và policy. Sửa nghiệp vụ một chỗ.", "Instead of five controllers for five roles, one UseCase serves admin/cashier/staff/kitchen/core; surfaces differ only in prefix, middleware and policy. Business changes happen once."],
+    ["Strangler với ràng buộc không sửa code cũ", "Strangler under a hard no-change rule", "Hệ cũ đang chạy production cho nhiều tenant. API v2 xây song song, không đụng route/schema cũ, client chuyển dần từng domain — có thể rollback bất kỳ lúc nào.", "The legacy system was live for many tenants. API v2 was built alongside it, never touching old routes or schema, so clients migrated domain by domain and could roll back at any time."],
+    ["Single write-point cho tiền và tồn kho", "Single write-point for money and stock", "Mọi thay đổi quỹ/kho đi qua đúng một Action, bảo vệ bằng claim mutex, lockForUpdate và Cache::lock — chống double-apply khi nhiều thu ngân thao tác cùng lúc.", "Every cash-fund or stock mutation goes through exactly one Action, guarded by a claim mutex, lockForUpdate and Cache::lock — no double-apply when several cashiers act at once."]],
+
+    shots: []
+  }
+},
+{
+  id: "orderpos",
+  area: "Mobile",
+  n: "02",
   title: "Order POS",
   subtitle: "Ứng dụng POS/ERP cho nhà hàng — Flutter, đa nền tảng",
   subtitleEn: "Restaurant POS/ERP client — Flutter, multi-platform",
@@ -56,151 +92,9 @@ const PROJECTS = [
   }
 },
 {
-  id: "ordertable",
-  n: "02",
-  title: "OrderTable",
-  subtitle: "Backend POS/ERP multi-tenant — Laravel modular monolith",
-  subtitleEn: "Multi-tenant POS/ERP backend — Laravel modular monolith",
-  year: "2026",
-  role: "Full-stack — DDD domain design, strangler migration, API v2, concurrency",
-  stack: ["Laravel", "PHP", "MySQL", "Socket.IO", "FCM", "PHPUnit"],
-  cover: null,
-  accent: "#0e7490",
-  tagline: "19 domain, 698 usecase, 5 API surface dùng chung một business logic. Database-per-tenant, RBAC 608 quyền.",
-  detail: {
-    problem_vi: "Hệ cũ là God Controller điển hình — riêng CartController đã 7.388 dòng với 53 public method, và còn tồn tại hai bản song song; `SysParameter::all()` bị copy-paste ở 22 controller. Mỗi vai trò (admin, thu ngân, phục vụ, bếp) lại có một bản controller riêng làm cùng một việc, nên mọi thay đổi nghiệp vụ phải sửa ở nhiều nơi. Song song đó là một app HRM/ERP hoàn toàn tách biệt cần sáp nhập vào.",
-    problem_en: "The legacy system was a textbook God Controller — CartController alone ran 7,388 lines across 53 public methods, and two parallel copies of it existed; `SysParameter::all()` was copy-pasted across 22 controllers. Each role (admin, cashier, waiter, kitchen) had its own controller doing the same job, so any business change had to be made in several places. On top of that, a fully separate HRM/ERP app needed to be merged in.",
-    solution_vi: "Tái cấu trúc thành Pragmatic Modular Monolith theo hướng DDD: 19 domain (Catalog, Order, Payment, Inventory, Finance, Printing, Attendance…), mỗi domain tự chứa Controller/Request/DTO/UseCase/Model/Resource/Policy/Event và route riêng. 698 UseCase theo chuẩn một class một hành động. Nguyên tắc one-Action-N-surfaces: cùng một business logic phục vụ 5 surface (admin/cashier/staff/kitchen/core), surface chỉ khác prefix, middleware và policy. API v2 xây song song theo strangler pattern với ràng buộc tuyệt đối không sửa code, route hay schema cũ — phủ kín 17/17 domain, ~716 route. Cross-domain chỉ được đọc, ghi phải qua Action của domain sở hữu hoặc qua event dispatch sau commit. Money-flow và tồn kho được bảo vệ bằng single write-point Action, claim mutex chống double-apply, lockForUpdate và Cache::lock trên row quỹ. Multi-tenant bằng database-per-company, swap connection runtime. Sáp nhập trọn app HRM qua 9 đợt port, 72+ endpoint, và hợp nhất 3 bản worktable() bị fork — trong đó phát hiện 2 bản tính sai ca qua đêm.",
-    solution_en: "Restructured into a pragmatic, DDD-leaning modular monolith: 19 domains (Catalog, Order, Payment, Inventory, Finance, Printing, Attendance…), each self-contained with its own controllers, requests, DTOs, use cases, models, resources, policies, events and routes. 698 use cases, one class per action. The one-Action-N-surfaces rule means a single piece of business logic serves all 5 surfaces (admin/cashier/staff/kitchen/core), which differ only in prefix, middleware and policy. API v2 was built alongside the legacy system as a strangler, under a hard no-change constraint on old code, routes and schema — now covering 17/17 domains and ~716 routes. Cross-domain access is read-only; writes go through the owning domain's Action or an after-commit event. Money flow and stock are guarded by single-write-point Actions, claim mutexes against double-apply, `lockForUpdate` and a `Cache::lock` on the cash-fund row. Multi-tenancy is database-per-company with a runtime connection swap. The separate HRM app was merged in over 9 porting waves and 72+ endpoints, including consolidating three forked `worktable()` implementations — two of which computed overnight shifts incorrectly.",
-    impact: [
-    ["19", "domain modules"],
-    ["698", "use cases"],
-    ["5", "API surfaces"],
-    ["608", "permission keys"],
-    ["935", "tests"]],
-
-    ai_vi: "Migration theo từng đợt (strangler): tôi viết spec cho từng domain — danh sách Action, DTO, policy, ràng buộc không sửa code cũ — rồi để Claude Code port controller cũ sang UseCase + Resource + test theo mẫu đã duyệt, mỗi đợt một pull request để review. AI cũng dùng để audit codebase cũ: quét ra `SysParameter::all()` copy-paste ở 22 controller và 3 bản `worktable()` bị fork, nhưng việc phát hiện 2 bản tính sai ca qua đêm và quyết định hợp nhất là của tôi. Test suite tăng từ 251 lên 935 nhờ AI sinh test draft từ spec, tôi kiểm tra lại từng assertion. Luồng tiền và tồn kho (lock, mutex) được viết và review tay 100%.",
-    ai_en: "The migration ran in strangler waves: for each domain I wrote the spec — Actions, DTOs, policies, the hard no-change rule on legacy code — then had Claude Code port the old controllers into UseCases + Resources + tests against an approved template, one pull request per wave for review. AI also helped audit the legacy codebase, surfacing `SysParameter::all()` copy-pasted across 22 controllers and three forked `worktable()` implementations — but spotting that two of them computed overnight shifts wrong, and deciding how to merge them, was my call. The test suite grew from 251 to 935 with AI drafting tests from the spec and me verifying every assertion. Money-flow and stock code (locks, mutexes) was written and reviewed by hand, 100%.",
-    decisions: [
-    ["One Action, N surfaces", "One Action, N surfaces", "Thay vì 5 controller cho 5 vai trò, một UseCase phục vụ admin/thu ngân/phục vụ/bếp/core; surface chỉ khác prefix, middleware và policy. Sửa nghiệp vụ một chỗ.", "Instead of five controllers for five roles, one UseCase serves admin/cashier/staff/kitchen/core; surfaces differ only in prefix, middleware and policy. Business changes happen once."],
-    ["Strangler với ràng buộc không sửa code cũ", "Strangler under a hard no-change rule", "Hệ cũ đang chạy production cho nhiều tenant. API v2 xây song song, không đụng route/schema cũ, client chuyển dần từng domain — có thể rollback bất kỳ lúc nào.", "The legacy system was live for many tenants. API v2 was built alongside it, never touching old routes or schema, so clients migrated domain by domain and could roll back at any time."],
-    ["Single write-point cho tiền và tồn kho", "Single write-point for money and stock", "Mọi thay đổi quỹ/kho đi qua đúng một Action, bảo vệ bằng claim mutex, lockForUpdate và Cache::lock — chống double-apply khi nhiều thu ngân thao tác cùng lúc.", "Every cash-fund or stock mutation goes through exactly one Action, guarded by a claim mutex, lockForUpdate and Cache::lock — no double-apply when several cashiers act at once."]],
-
-    shots: []
-  }
-},
-{
-  id: "safa",
-  n: "03",
-  title: "SAFA Booking",
-  subtitle: "Nền tảng đặt lịch nghệ sĩ biểu diễn",
-  subtitleEn: "Performer booking marketplace & admin portal",
-  year: "2024",
-  role: "Full-stack — Flutter performer app, Laravel API, admin dashboard",
-  stack: ["Flutter", "Laravel", "Vue.js", "MySQL", "Stripe", "Firebase"],
-  cover: null,
-  accent: "#0369a1",
-  tagline: "Kết nối nghệ sĩ và khách hàng. Booking, payment, quản lý sự kiện end-to-end.",
-  detail: {
-    problem_vi: "Ngành biểu diễn live thiếu một nền tảng booking chuyên nghiệp — khách hàng phải tìm nghệ sĩ qua mạng xã hội, không có thanh toán bảo đảm, không có lịch trình rõ ràng.",
-    problem_en: "Live-music gigs lacked a professional booking layer — clients chased performers through DMs, with no escrow, no calendar source of truth.",
-    solution_vi: "Một ecosystem 3-bên: User App (khách đặt lịch), Performer App (nghệ sĩ nhận show), Admin Dashboard (quản trị, doanh thu, dispute). Stripe escrow, real-time chat, lịch xung đột tự động.",
-    solution_en: "A three-sided ecosystem: User app for booking, Performer app for gigs, Admin dashboard for operations. Stripe escrow, real-time chat, automatic conflict-detection on calendars.",
-    impact: [
-    ["3", "ứng dụng / apps"],
-    ["Stripe", "escrow payment"],
-    ["Realtime", "chat & calendar"],
-    ["Flutter", "performer app"]],
-
-    ai_vi: "Dự án đầu tiên tôi dùng Copilot trong editor cho boilerplate Laravel (migration, resource, validation) và màn hình Flutter lặp lại. Logic xung đột lịch và escrow viết tay.",
-    ai_en: "First project where I used Copilot in-editor for Laravel boilerplate (migrations, resources, validation) and repetitive Flutter screens. Calendar-conflict and escrow logic were written by hand.",
-    decisions: [
-    ["Escrow thay vì thanh toán trực tiếp", "Escrow instead of direct payment", "Khách trả qua Stripe, tiền giữ lại đến khi show diễn ra — giải quyết nỗi lo bị bùng của cả hai bên.", "Clients pay via Stripe and funds are held until the gig happens — removing the no-show risk for both sides."],
-    ["Lịch là nguồn sự thật duy nhất", "Calendar as single source of truth", "Mọi booking phải qua kiểm tra xung đột server-side trước khi xác nhận, không để nghệ sĩ nhận hai show cùng giờ.", "Every booking passes a server-side conflict check before confirmation, so a performer can never be double-booked."]],
-
-    shots: [
-    { src: "assets/safa-welcome-1.png", label: "Onboarding — Make it happen", tall: true },
-    { src: "assets/safa-welcome-2.png", label: "Onboarding — Feel ya music", tall: true },
-    { src: "assets/safa-welcome-3.png", label: "Onboarding — Find ya artist", tall: true },
-    { src: "assets/safa-home.png", label: "Home — discover & search", tall: true },
-    { src: "assets/safa-create-event.png", label: "Create event flow", tall: true },
-    { src: "assets/safa-dashboard.png", label: "Admin dashboard — analytics, bookings, reviews", tall: false }]
-
-  }
-},
-{
-  id: "meinpoint",
-  n: "04",
-  title: "MeinPointOf.Sale",
-  subtitle: "Hệ thống eCommerce & admin custom cho ngành in ấn POS",
-  subtitleEn: "Custom eCommerce + admin platform for print & POS displays",
-  year: "2025",
-  role: "Full-stack — Laravel backend, business logic, admin panel, payment integration",
-  stack: ["Laravel", "Vue.js", "MySQL", "Stripe", "PayPal", "Sofort"],
-  cover: null,
-  accent: "#4f46e5",
-  tagline: "Online store cho sản phẩm in ấn tuỳ biến, admin panel mạnh, tích hợp đa cổng thanh toán.",
-  detail: {
-    problem_vi: "Ngành in ấn & POS display có quy trình đặt hàng phức tạp: mỗi sản phẩm có kích thước, vật liệu, in ấn, gia công riêng — dẫn đến hàng nghìn biến thể giá. Hệ thống cũ không quản lý nổi sản phẩm, đơn hàng, file in, refund, tracking và báo cáo trên một nền tảng.",
-    problem_en: "Print & POS-display orders are inherently complex — every product has its own dimensions, material, print spec and finishing, producing thousands of price variants. The legacy stack couldn't unify products, orders, print files, refunds, tracking and reporting in one place.",
-    solution_vi: "Một nền tảng Laravel đầy đủ với admin panel custom: quản lý sản phẩm, đơn hàng, khách hàng, nội dung, SEO, báo cáo và automation. Frontend có configurator theo kích thước, vật liệu, số lượng — preview 3D real-time. Tích hợp Stripe, PayPal, Sofort cho thanh toán; xử lý file in, hoá đơn, refund và tracking end-to-end.",
-    solution_en: "A full Laravel platform with a custom admin: products, orders, customers, content, SEO, reporting and automation all unified. The storefront ships a dimension/material/quantity configurator with a real-time 3D preview. Stripe, PayPal and Sofort plug in for payment; print files, invoices, refunds and tracking are handled end-to-end.",
-    impact: [
-    ["10k+", "biến thể giá / price variants"],
-    ["3", "cổng thanh toán / gateways"],
-    ["1", "admin panel duy nhất"]],
-
-    ai_vi: "Cursor dùng để sinh CRUD admin và form validation theo mẫu; công thức giá theo kích thước/vật liệu và luồng thanh toán 3 cổng được viết và test tay.",
-    ai_en: "Cursor generated the admin CRUD and form validation from a template; the dimension/material pricing engine and the three-gateway payment flow were written and tested by hand.",
-    decisions: [
-    ["Tính giá theo rule thay vì lưu biến thể", "Rule-based pricing instead of stored variants", "10k+ tổ hợp không thể nhập tay. Giá tính từ bảng rule (kích thước × vật liệu × số lượng), cache theo tổ hợp.", "10k+ combinations can't be keyed in. Price is computed from a rule table (size × material × quantity) and cached per combination."],
-    ["Cổng thanh toán sau một interface", "Gateways behind one interface", "Stripe, PayPal, Sofort cùng implement một PaymentGateway contract — thêm cổng mới không chạm vào checkout.", "Stripe, PayPal and Sofort implement one PaymentGateway contract — adding a gateway never touches checkout."]],
-
-    shots: [
-    { src: "assets/mpos-home.png", label: "Homepage — danh mục POS & Verpackung", tall: false },
-    { src: "assets/mpos-configurator.png", label: "Configurator — kích thước, vật liệu, 3D preview", tall: false },
-    { src: "assets/mpos-logo.png", label: "Brand logo — meinpointof.sale", tall: false }]
-
-  }
-},
-{
-  id: "unobiz",
-  n: "05",
-  title: "Unobiz Business Portal",
-  subtitle: "Hệ thống quản trị đa module cho nhà phân phối B2B",
-  subtitleEn: "Multi-module distributor management portal (B2B)",
-  year: "2025",
-  role: "Frontend lead — RBAC, Sales Order flow, i18n, real-time socket, Redux Toolkit",
-  stack: ["React", "TypeScript", "Redux Toolkit", "redux-persist", "i18next", "Socket.IO", "Tailwind"],
-  cover: null,
-  accent: "#15803d",
-  tagline: "Một portal gói trọn Product, RFQ, Inventory, Sale Orders, Employees, Customers, Receivable, Payment & Onboarding — phân quyền theo vai trò, đa ngôn ngữ, real-time.",
-  detail: {
-    problem_vi: "Nhà phân phối B2B vận hành trên nhiều phần mềm rời rạc: quản lý sản phẩm một nơi, đơn hàng một nơi, công nợ và nhân sự lại ở chỗ khác. Mỗi vai trò (sales, kho, kế toán, admin) cần quyền truy cập rất khác nhau, dễ rò rỉ thao tác. Quy trình tạo đơn dài, dữ liệu sản phẩm hàng nghìn dòng phải nhập tay, và thông báo trạng thái đơn luôn trễ.",
-    problem_en: "B2B distributors run on a patchwork of disconnected tools — products here, orders there, AR and HR somewhere else. Each role (sales, warehouse, accounting, admin) needs a very different permission surface, which is hard to enforce cleanly. Order creation is multi-step, product catalogs run to thousands of rows that have to be keyed in manually, and order-status updates always arrive late.",
-    solution_vi: "Một portal React + TypeScript hợp nhất 10 module: Product Management, RFQ, Inventory, Sale Orders, Employee Management, Customers, Settings, Receivable, Payment và Onboarding. Phân quyền RBAC tách logic khỏi UI qua hook usePermission, mỗi module/action có thể bật-tắt theo role. Luồng Sale Order đầy đủ — chọn khách, cart, giữ đơn, xoá item, nhiều trạng thái. Nhập sản phẩm hàng loạt qua Excel với template, validate, và file lỗi để đối soát. Onboarding có progress + điểm theo bước. Hạ tầng: Redux Toolkit + redux-persist giữ session, axios interceptor gắn auth/language/version và xử lý timeout, socket cập nhật đơn real-time, i18next EN/VI.",
-    solution_en: "A unified React + TypeScript portal covering 10 modules — Product Management, RFQ, Inventory, Sale Orders, Employee Management, Customers, Settings, Receivable, Payment and Onboarding. RBAC is decoupled from the UI via a usePermission hook so every module/action toggles per role. The Sale Order flow is end-to-end — pick customer, cart, hold, remove items, multi-state. Bulk product import runs through Excel with template, validation and an error file for reconciliation. Onboarding ships a stepped progress + score system. Infra-wise: Redux Toolkit + redux-persist keep auth state, an axios interceptor attaches auth/language/version and handles session timeout, sockets push live order updates, and i18next powers EN/VI.",
-    impact: [
-    ["10", "modules trong 1 portal"],
-    ["RBAC", "phân quyền theo module/action"],
-    ["EN / VI", "i18n đầy đủ"],
-    ["real-time", "order status qua socket"]],
-
-    ai_vi: "Cursor + Copilot sinh type TypeScript từ API contract, Redux slice và bộ key i18n EN/VI cho 10 module. Hook usePermission, luồng Sale Order và import Excel do tôi thiết kế.",
-    ai_en: "Cursor + Copilot generated TypeScript types from the API contract, Redux slices and the EN/VI i18n key sets across 10 modules. The usePermission hook, Sale Order flow and Excel import were my design.",
-    decisions: [
-    ["RBAC tách khỏi UI", "RBAC decoupled from the UI", "Một hook usePermission(module, action) thay vì if/else rải khắp component — thêm vai trò mới không cần sửa màn hình.", "One usePermission(module, action) hook instead of if/else scattered through components — new roles need no screen changes."],
-    ["Import Excel kèm file lỗi", "Excel import with an error file", "Hàng nghìn dòng sản phẩm: validate từng dòng, trả về file chỉ chứa dòng lỗi và lý do để kế toán sửa rồi nộp lại.", "Thousands of product rows: validate each one and hand back a file with only the failing rows and reasons, so accounting fixes and resubmits."]],
-
-    shots: [
-    { src: "assets/unobiz-signin.png", label: "Sign In — branded portal entry", tall: false },
-    { src: "assets/unobiz-sidebar.png", label: "Sidebar nav + RBAC — module bị disable khi không có quyền", tall: false }]
-
-  }
-},
-{
   id: "storypop",
-  n: "06",
+  area: "Full-stack",
+  n: "03",
   title: "Storypop",
   subtitle: "Shopify Video Commerce App — end-to-end SaaS",
   subtitleEn: "End-to-end Shopify video-commerce platform",
@@ -236,30 +130,142 @@ const PROJECTS = [
     { src: "assets/storypop-settings.png", label: "Settings — translations, billing, developer tools", tall: false }]
 
   }
+},
+{
+  id: "unobiz",
+  area: "Frontend",
+  n: "04",
+  title: "Unobiz Business Portal",
+  subtitle: "Hệ thống quản trị đa module cho nhà phân phối B2B",
+  subtitleEn: "Multi-module distributor management portal (B2B)",
+  year: "2025",
+  role: "Frontend lead — RBAC, Sales Order flow, i18n, real-time socket, Redux Toolkit",
+  stack: ["React", "TypeScript", "Redux Toolkit", "redux-persist", "i18next", "Socket.IO", "Tailwind"],
+  cover: null,
+  accent: "#15803d",
+  tagline: "Một portal gói trọn Product, RFQ, Inventory, Sale Orders, Employees, Customers, Receivable, Payment & Onboarding — phân quyền theo vai trò, đa ngôn ngữ, real-time.",
+  detail: {
+    problem_vi: "Nhà phân phối B2B vận hành trên nhiều phần mềm rời rạc: quản lý sản phẩm một nơi, đơn hàng một nơi, công nợ và nhân sự lại ở chỗ khác. Mỗi vai trò (sales, kho, kế toán, admin) cần quyền truy cập rất khác nhau, dễ rò rỉ thao tác. Quy trình tạo đơn dài, dữ liệu sản phẩm hàng nghìn dòng phải nhập tay, và thông báo trạng thái đơn luôn trễ.",
+    problem_en: "B2B distributors run on a patchwork of disconnected tools — products here, orders there, AR and HR somewhere else. Each role (sales, warehouse, accounting, admin) needs a very different permission surface, which is hard to enforce cleanly. Order creation is multi-step, product catalogs run to thousands of rows that have to be keyed in manually, and order-status updates always arrive late.",
+    solution_vi: "Một portal React + TypeScript hợp nhất 10 module: Product Management, RFQ, Inventory, Sale Orders, Employee Management, Customers, Settings, Receivable, Payment và Onboarding. Phân quyền RBAC tách logic khỏi UI qua hook usePermission, mỗi module/action có thể bật-tắt theo role. Luồng Sale Order đầy đủ — chọn khách, cart, giữ đơn, xoá item, nhiều trạng thái. Nhập sản phẩm hàng loạt qua Excel với template, validate, và file lỗi để đối soát. Onboarding có progress + điểm theo bước. Hạ tầng: Redux Toolkit + redux-persist giữ session, axios interceptor gắn auth/language/version và xử lý timeout, socket cập nhật đơn real-time, i18next EN/VI.",
+    solution_en: "A unified React + TypeScript portal covering 10 modules — Product Management, RFQ, Inventory, Sale Orders, Employee Management, Customers, Settings, Receivable, Payment and Onboarding. RBAC is decoupled from the UI via a usePermission hook so every module/action toggles per role. The Sale Order flow is end-to-end — pick customer, cart, hold, remove items, multi-state. Bulk product import runs through Excel with template, validation and an error file for reconciliation. Onboarding ships a stepped progress + score system. Infra-wise: Redux Toolkit + redux-persist keep auth state, an axios interceptor attaches auth/language/version and handles session timeout, sockets push live order updates, and i18next powers EN/VI.",
+    impact: [
+    ["10", "modules trong 1 portal"],
+    ["RBAC", "phân quyền theo module/action"],
+    ["EN / VI", "i18n đầy đủ"],
+    ["real-time", "order status qua socket"]],
+
+    ai_vi: "Cursor + Copilot sinh type TypeScript từ API contract, Redux slice và bộ key i18n EN/VI cho 10 module. Hook usePermission, luồng Sale Order và import Excel do tôi thiết kế.",
+    ai_en: "Cursor + Copilot generated TypeScript types from the API contract, Redux slices and the EN/VI i18n key sets across 10 modules. The usePermission hook, Sale Order flow and Excel import were my design.",
+    decisions: [
+    ["RBAC tách khỏi UI", "RBAC decoupled from the UI", "Một hook usePermission(module, action) thay vì if/else rải khắp component — thêm vai trò mới không cần sửa màn hình.", "One usePermission(module, action) hook instead of if/else scattered through components — new roles need no screen changes."],
+    ["Import Excel kèm file lỗi", "Excel import with an error file", "Hàng nghìn dòng sản phẩm: validate từng dòng, trả về file chỉ chứa dòng lỗi và lý do để kế toán sửa rồi nộp lại.", "Thousands of product rows: validate each one and hand back a file with only the failing rows and reasons, so accounting fixes and resubmits."]],
+
+    shots: [
+    { src: "assets/unobiz-signin.png", label: "Sign In — branded portal entry", tall: false },
+    { src: "assets/unobiz-sidebar.png", label: "Sidebar nav + RBAC — module bị disable khi không có quyền", tall: false }]
+
+  }
+},
+{
+  id: "meinpoint",
+  area: "Full-stack",
+  n: "05",
+  title: "MeinPointOf.Sale",
+  subtitle: "Hệ thống eCommerce & admin custom cho ngành in ấn POS",
+  subtitleEn: "Custom eCommerce + admin platform for print & POS displays",
+  year: "2025",
+  role: "Full-stack — Laravel backend, business logic, admin panel, payment integration",
+  stack: ["Laravel", "Vue.js", "MySQL", "Stripe", "PayPal", "Sofort"],
+  cover: null,
+  accent: "#4f46e5",
+  tagline: "Online store cho sản phẩm in ấn tuỳ biến, admin panel mạnh, tích hợp đa cổng thanh toán.",
+  detail: {
+    problem_vi: "Ngành in ấn & POS display có quy trình đặt hàng phức tạp: mỗi sản phẩm có kích thước, vật liệu, in ấn, gia công riêng — dẫn đến hàng nghìn biến thể giá. Hệ thống cũ không quản lý nổi sản phẩm, đơn hàng, file in, refund, tracking và báo cáo trên một nền tảng.",
+    problem_en: "Print & POS-display orders are inherently complex — every product has its own dimensions, material, print spec and finishing, producing thousands of price variants. The legacy stack couldn't unify products, orders, print files, refunds, tracking and reporting in one place.",
+    solution_vi: "Một nền tảng Laravel đầy đủ với admin panel custom: quản lý sản phẩm, đơn hàng, khách hàng, nội dung, SEO, báo cáo và automation. Frontend có configurator theo kích thước, vật liệu, số lượng — preview 3D real-time. Tích hợp Stripe, PayPal, Sofort cho thanh toán; xử lý file in, hoá đơn, refund và tracking end-to-end.",
+    solution_en: "A full Laravel platform with a custom admin: products, orders, customers, content, SEO, reporting and automation all unified. The storefront ships a dimension/material/quantity configurator with a real-time 3D preview. Stripe, PayPal and Sofort plug in for payment; print files, invoices, refunds and tracking are handled end-to-end.",
+    impact: [
+    ["10k+", "biến thể giá / price variants"],
+    ["3", "cổng thanh toán / gateways"],
+    ["1", "admin panel duy nhất"]],
+
+    ai_vi: "Cursor dùng để sinh CRUD admin và form validation theo mẫu; công thức giá theo kích thước/vật liệu và luồng thanh toán 3 cổng được viết và test tay.",
+    ai_en: "Cursor generated the admin CRUD and form validation from a template; the dimension/material pricing engine and the three-gateway payment flow were written and tested by hand.",
+    decisions: [
+    ["Tính giá theo rule thay vì lưu biến thể", "Rule-based pricing instead of stored variants", "10k+ tổ hợp không thể nhập tay. Giá tính từ bảng rule (kích thước × vật liệu × số lượng), cache theo tổ hợp.", "10k+ combinations can't be keyed in. Price is computed from a rule table (size × material × quantity) and cached per combination."],
+    ["Cổng thanh toán sau một interface", "Gateways behind one interface", "Stripe, PayPal, Sofort cùng implement một PaymentGateway contract — thêm cổng mới không chạm vào checkout.", "Stripe, PayPal and Sofort implement one PaymentGateway contract — adding a gateway never touches checkout."]],
+
+    shots: [
+    { src: "assets/mpos-home.png", label: "Homepage — danh mục POS & Verpackung", tall: false },
+    { src: "assets/mpos-configurator.png", label: "Configurator — kích thước, vật liệu, 3D preview", tall: false },
+    { src: "assets/mpos-logo.png", label: "Brand logo — meinpointof.sale", tall: false }]
+
+  }
+},
+{
+  id: "safa",
+  area: "Mobile · Backend",
+  n: "06",
+  title: "SAFA Booking",
+  subtitle: "Nền tảng đặt lịch nghệ sĩ biểu diễn",
+  subtitleEn: "Performer booking marketplace & admin portal",
+  year: "2024",
+  role: "Full-stack — Flutter performer app, Laravel API, admin dashboard",
+  stack: ["Flutter", "Laravel", "Vue.js", "MySQL", "Stripe", "Firebase"],
+  cover: null,
+  accent: "#0369a1",
+  tagline: "Kết nối nghệ sĩ và khách hàng. Booking, payment, quản lý sự kiện end-to-end.",
+  detail: {
+    problem_vi: "Ngành biểu diễn live thiếu một nền tảng booking chuyên nghiệp — khách hàng phải tìm nghệ sĩ qua mạng xã hội, không có thanh toán bảo đảm, không có lịch trình rõ ràng.",
+    problem_en: "Live-music gigs lacked a professional booking layer — clients chased performers through DMs, with no escrow, no calendar source of truth.",
+    solution_vi: "Một ecosystem 3-bên: User App (khách đặt lịch), Performer App (nghệ sĩ nhận show), Admin Dashboard (quản trị, doanh thu, dispute). Stripe escrow, real-time chat, lịch xung đột tự động.",
+    solution_en: "A three-sided ecosystem: User app for booking, Performer app for gigs, Admin dashboard for operations. Stripe escrow, real-time chat, automatic conflict-detection on calendars.",
+    impact: [
+    ["3", "ứng dụng / apps"],
+    ["Stripe", "escrow payment"],
+    ["Realtime", "chat & calendar"],
+    ["Flutter", "performer app"]],
+
+    ai_vi: "Dự án đầu tiên tôi dùng Copilot trong editor cho boilerplate Laravel (migration, resource, validation) và màn hình Flutter lặp lại. Logic xung đột lịch và escrow viết tay.",
+    ai_en: "First project where I used Copilot in-editor for Laravel boilerplate (migrations, resources, validation) and repetitive Flutter screens. Calendar-conflict and escrow logic were written by hand.",
+    decisions: [
+    ["Escrow thay vì thanh toán trực tiếp", "Escrow instead of direct payment", "Khách trả qua Stripe, tiền giữ lại đến khi show diễn ra — giải quyết nỗi lo bị bùng của cả hai bên.", "Clients pay via Stripe and funds are held until the gig happens — removing the no-show risk for both sides."],
+    ["Lịch là nguồn sự thật duy nhất", "Calendar as single source of truth", "Mọi booking phải qua kiểm tra xung đột server-side trước khi xác nhận, không để nghệ sĩ nhận hai show cùng giờ.", "Every booking passes a server-side conflict check before confirmation, so a performer can never be double-booked."]],
+
+    shots: [
+    { src: "assets/safa-welcome-1.png", label: "Onboarding — Make it happen", tall: true },
+    { src: "assets/safa-welcome-2.png", label: "Onboarding — Feel ya music", tall: true },
+    { src: "assets/safa-welcome-3.png", label: "Onboarding — Find ya artist", tall: true },
+    { src: "assets/safa-home.png", label: "Home — discover & search", tall: true },
+    { src: "assets/safa-create-event.png", label: "Create event flow", tall: true },
+    { src: "assets/safa-dashboard.png", label: "Admin dashboard — analytics, bookings, reviews", tall: false }]
+
+  }
 }];
 
 
 const EXPERIENCE = [
 {
   years: "02/2026 — Present",
-  role_vi: "Flutter Mobile & Full-stack Developer", role_en: "Flutter Mobile & Full-stack Developer",
+  role_vi: "Full-stack Developer (Backend · Mobile)", role_en: "Full-stack Developer (Backend · Mobile)",
   company: "Nasys",
-  note_vi: "Xây hệ POS/ERP ngành F&B: Flutter client ~777K dòng (Clean Architecture, Riverpod, ESC/POS, phần cứng) và Laravel modular monolith 19 domain. Học Flutter từ đầu, ship production trong 6 tháng. Quy trình AI-assisted với Claude Code: chuẩn kiến trúc làm context cho agent, AI scaffold, tôi review.",
-  note_en: "Building an F&B POS/ERP: a ~777K-line Flutter client (Clean Architecture, Riverpod, ESC/POS, hardware) and a 19-domain Laravel modular monolith. Picked up Flutter from scratch and shipped to production within 6 months. AI-assisted workflow with Claude Code: the architecture standard doubles as agent context, AI scaffolds, I review."
+  note_vi: "Xây hệ POS/ERP ngành F&B: Laravel modular monolith 19 domain (backend) và Flutter client ~777K dòng (Clean Architecture, Riverpod, ESC/POS, phần cứng). Học Flutter từ đầu, ship production trong 6 tháng. Quy trình AI-assisted với Claude Code: chuẩn kiến trúc làm context cho agent, AI scaffold, tôi review.",
+  note_en: "Building an F&B POS/ERP: a 19-domain Laravel modular monolith (backend) and a ~777K-line Flutter client (Clean Architecture, Riverpod, ESC/POS, hardware). Picked up Flutter from scratch and shipped to production within 6 months. AI-assisted workflow with Claude Code: the architecture standard doubles as agent context, AI scaffolds, I review."
 },
 {
   years: "01/2025 — 01/2026",
   role_vi: "Full-stack Web Developer", role_en: "Full-stack Web Developer",
   company: "Appif AI (Contract)",
-  note_vi: "Ship Storypop, Unobiz Portal và MeinPointOf — React, Vue, Laravel, Node.js, WebGL. Dùng Cursor/Copilot cho boilerplate, type và i18n.",
-  note_en: "Shipped Storypop, Unobiz Portal and MeinPointOf — React, Vue, Laravel, Node.js, WebGL. Cursor/Copilot for boilerplate, types and i18n."
+  note_vi: "Ship Storypop (SaaS React + Node.js), Unobiz Portal (React + TypeScript, lead frontend) và MeinPointOf (Laravel + Vue, WebGL). Dùng Cursor/Copilot cho boilerplate, type và i18n.",
+  note_en: "Shipped Storypop (React + Node.js SaaS), Unobiz Portal (React + TypeScript, frontend lead) and MeinPointOf (Laravel + Vue, WebGL). Cursor/Copilot for boilerplate, types and i18n."
 },
 {
   years: "04/2023 — 02/2025",
   role_vi: "Full-stack Web Developer", role_en: "Full-stack Web Developer",
   company: "Eye Design Sydney",
-  note_vi: "WordPress, Shopify, landing page, CRM ngành làm đẹp, Booking WebApp. Quản trị host/domain, thiết kế responsive.",
-  note_en: "WordPress, Shopify, landing pages, beauty-industry CRM, Booking WebApp. Host/domain admin, responsive design."
+  note_vi: "SAFA Booking (Flutter + Laravel + Vue), WordPress, Shopify, landing page, CRM ngành làm đẹp, Booking WebApp. Quản trị host/domain, thiết kế responsive.",
+  note_en: "SAFA Booking (Flutter + Laravel + Vue), WordPress, Shopify, landing pages, beauty-industry CRM, Booking WebApp. Host/domain admin, responsive design."
 },
 {
   years: "09/2022 — 03/2023",
@@ -278,20 +284,22 @@ const EXPERIENCE = [
 
 
 const SKILLS = {
-  Mobile: ["Flutter", "Dart", "Riverpod (code-gen)", "Clean Architecture", "Retrofit / Dio", "AutoRoute", "ESC/POS printing", "Hardware: BLE / USB / serial", "Socket.IO / FCM", "flutter_test"],
-  "AI-assisted engineering": ["Claude Code", "Cursor / Copilot", "Agent context docs (CLAUDE.md / .cursorrules)", "Spec-driven prompting", "AI code review", "AI test generation"],
-  Backend: ["PHP", "Laravel", "Node.js", "REST API", "MySQL", "DDD / Modular monolith", "Multi-tenant", "PHPUnit"],
-  Frontend: ["React.js", "Vue.js", "TypeScript", "Redux Toolkit", "Tailwind", "WebGL / Three.js"],
-  "Realtime & Integrations": ["Socket.IO", "Firebase / FCM", "Stripe / VNPay / VietQR", "Webhooks", "i18n", "Shopify / WordPress"],
-  "Tools & Ops": ["Git", "CI (GitHub Actions)", "Host / Domain", "Database admin", "Figma"],
-  Soft: ["Design Thinking", "Problem-solving", "Fast learner", "Communication"]
+  Backend: ["PHP / Laravel", "Node.js", "REST API design", "DDD / Modular monolith", "Multi-tenant (DB-per-tenant)", "RBAC / Policies", "Queues / Events / Webhooks", "Concurrency (locks, mutex)", "PHPUnit"],
+  Frontend: ["React.js", "Vue.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "HTML5 / CSS3 / Responsive", "i18next", "WebGL / Three.js"],
+  Mobile: ["Flutter / Dart", "Riverpod (code-gen)", "Clean Architecture", "Retrofit / Dio", "AutoRoute", "ESC/POS printing", "BLE / USB / Serial", "FCM / Socket.IO", "flutter_test"],
+  Database: ["MySQL", "Schema design & migrations", "Query optimisation / indexing", "Database administration", "Cache locks", "Firebase"],
+  "DevOps & Web admin": ["Linux VPS", "Nginx / Apache", "SSL", "Docker", "CI/CD — GitHub Actions", "cPanel / Hosting", "Domain / DNS / Email", "WordPress / Shopify admin", "SEO / Google Analytics / Search Console"],
+  "AI & Automation": ["Claude Code", "Cursor / Copilot", "Agent context docs (CLAUDE.md / .cursorrules)", "Prompt engineering", "AI automation workflows", "AI code review & test generation"],
+  Integrations: ["Stripe / PayPal", "VNPay / VietQR / mPOS", "Shopify API", "OAuth 2.0 / Google login", "Socket.IO realtime", "E-invoice providers"],
+  Soft: ["Problem-solving", "Technical writing", "Fast learner", "Communication"]
 };
 
 const AI_WORKFLOW = {
   tools: [
   { name: "Claude Code", use_vi: "Agent CLI cho refactor lớn, migration theo đợt, sinh test và tài liệu", use_en: "Agentic CLI for large refactors, wave migrations, tests and docs" },
   { name: "Cursor / Copilot", use_vi: "Autocomplete và chat trong editor cho boilerplate, type, i18n", use_en: "In-editor autocomplete and chat for boilerplate, types, i18n" },
-  { name: "Claude", use_vi: "Tra cứu spec (ESC/POS, Stripe, Shopify), rubber-duck khi debug", use_en: "Spec lookup (ESC/POS, Stripe, Shopify), rubber-duck debugging" }],
+  { name: "Claude", use_vi: "Tra cứu spec (ESC/POS, Stripe, Shopify), rubber-duck khi debug", use_en: "Spec lookup (ESC/POS, Stripe, Shopify), rubber-duck debugging" },
+  { name: "Prompt engineering & automation", use_vi: "Viết prompt có cấu trúc và dựng workflow tự động hoá bằng AI cho tác vụ lặp lại", use_en: "Structured prompts and AI automation workflows for repetitive tasks" }],
 
   principles: [
   {
@@ -404,9 +412,9 @@ function Hero() {
       </div>
       <h1 className="display">
         {lang === "en" ?
-        <><em>Flutter</em> mobile developer<br />building <em>POS/ERP</em> for F&B —<br />and the backend behind it.</> :
+        <><em>Full-stack</em> developer —<br /><em>backend</em>, <em>frontend</em> & <em>mobile</em>,<br />from server to screen.</> :
 
-        <>Lập trình viên mobile <em>Flutter</em><br />xây hệ <em>POS/ERP</em> ngành F&B —<br />và cả backend phía sau.</>
+        <>Lập trình viên <em>Full-stack</em> —<br /><em>backend</em>, <em>frontend</em> & <em>mobile</em>,<br />từ server đến màn hình.</>
         }
       </h1>
       <p className="hero-sub">
@@ -453,7 +461,7 @@ function ProjectCard({ p, onOpen }) {
       </div>
       <div className="proj-meta">
         <div className="proj-row">
-          <span className="mono xs">{p.n} · {p.year}</span>
+          <span className="mono xs">{p.n} · {p.year} · {p.area}</span>
           <span className="mono xs">{p.stack.slice(0, 3).join(" / ")}</span>
         </div>
         <h3 className="proj-title">{p.title}</h3>
@@ -492,7 +500,7 @@ function Work({ onOpen }) {
   const lang = useLang();
   return (
     <section id="work" className="section">
-      <SectionHead n="02" title={t(lang, "Dự án tiêu biểu", "Selected work")} subtitle={t(lang, "Sáu dự án, bốn năm — mobile trước, web sau.", "Six projects, four years — mobile first, web behind it.")} filed={t(lang, "Flutter POS/ERP, Booking, eCommerce, SaaS", "Flutter POS/ERP, Booking, eCommerce, SaaS")} />
+      <SectionHead n="02" title={t(lang, "Dự án tiêu biểu", "Selected work")} subtitle={t(lang, "Sáu dự án, bốn năm — backend, frontend và mobile.", "Six projects, four years — backend, frontend and mobile.")} filed={t(lang, "POS/ERP, SaaS, B2B portal, eCommerce, Booking", "POS/ERP, SaaS, B2B portal, eCommerce, Booking")} />
       <div className="proj-grid">
         {PROJECTS.map((p) => <ProjectCard key={p.id} p={p} onOpen={onOpen} />)}
       </div>
@@ -530,7 +538,7 @@ function About() {
           {lang === "en" ?
           <>
               <p className="drop">
-                <span className="dropcap">I</span>'m Thong — a Saigon-based <em>Flutter</em> mobile developer with a full-stack past. I graduated in Information Systems from Industrial University of Ho Chi Minh City (2022), spent four years shipping web products in <em>Laravel + Vue + React + Node</em> across an agency, a design studio and a contract at Appif AI, and since early 2026 have been at Nasys building an F&B POS/ERP in Flutter — plus the Laravel backend it talks to.
+                <span className="dropcap">I</span>'m Thong — a Saigon-based <em>full-stack</em> developer working across backend, frontend and mobile. I graduated in Information Systems from Industrial University of Ho Chi Minh City (2022), spent four years shipping web products in <em>Laravel + Vue + React + Node</em> across an agency, a design studio and a contract at Appif AI, and since early 2026 have been at Nasys owning an F&B POS/ERP end to end — the Laravel backend and the Flutter client. I also deploy and run what I build: Linux VPS, Nginx, Docker, CI/CD, domains and DNS.
               </p>
               <p>
                 I believe in <em>clean architecture</em>, in code you can still read six months later, and in using AI agents the way you'd use a strong junior: give them the standard, give them the spec, read every line they hand back. A good product is a <em>shipped</em> product, not a perfect one in your head.
@@ -539,7 +547,7 @@ function About() {
 
           <>
               <p className="drop">
-                <span className="dropcap">T</span>ôi là Trần Ngọc Minh Thông, lập trình viên mobile <em>Flutter</em> với nền tảng full-stack, sống tại Hồ Chí Minh. Tốt nghiệp ngành Hệ thống Thông tin (Đại học Công nghiệp TP.HCM, 2022), tôi có bốn năm ship sản phẩm web trong stack <em>Laravel + Vue + React + Node</em> qua agency, design studio và contract cho Appif AI; từ đầu 2026 tôi ở Nasys xây POS/ERP ngành F&B bằng Flutter — kiêm luôn Laravel backend phía sau.
+                <span className="dropcap">T</span>ôi là Trần Ngọc Minh Thông, lập trình viên <em>full-stack</em> làm cả backend, frontend và mobile, sống tại Hồ Chí Minh. Tốt nghiệp ngành Hệ thống Thông tin (Đại học Công nghiệp TP.HCM, 2022), tôi có bốn năm ship sản phẩm web trong stack <em>Laravel + Vue + React + Node</em> qua agency, design studio và contract cho Appif AI; từ đầu 2026 tôi ở Nasys own trọn hệ POS/ERP ngành F&B — từ Laravel backend đến Flutter client. Tôi cũng tự deploy và vận hành những gì mình xây: VPS Linux, Nginx, Docker, CI/CD, domain và DNS.
               </p>
               <p>
                 Tôi tin vào <em>clean architecture</em>, vào việc viết code để 6 tháng sau mình còn đọc được, và vào cách dùng AI agent như một junior giỏi: đưa chuẩn, đưa spec, rồi đọc từng dòng nó trả về. Một sản phẩm tốt là sản phẩm <em>được ship</em>, không phải sản phẩm hoàn hảo trong đầu.
@@ -644,7 +652,7 @@ function Contact() {
   const lang = useLang();
   return (
     <section id="contact" className="section section-contact">
-      <SectionHead n="07" title={t(lang, "Liên hệ", "Get in touch")} subtitle={t(lang, "Đang mở cho vị trí Flutter / Mobile và Full-stack.", "Open for Flutter / mobile and full-stack roles.")} filed={t(lang, "Liên hệ", "Contact")} />
+      <SectionHead n="07" title={t(lang, "Liên hệ", "Get in touch")} subtitle={t(lang, "Đang mở cho vị trí Full-stack, Backend, Frontend hoặc Mobile.", "Open for full-stack, backend, frontend or mobile roles.")} filed={t(lang, "Liên hệ", "Contact")} />
       <div className="contact-grid">
         <div className="contact-main">
           <h3 className="display sm">
@@ -665,7 +673,7 @@ function Contact() {
       </div>
       <footer className="footer mono xs">
         <div>© 2026 {PROFILE.name}. {t(lang, "Thiết kế & xây tại", "Designed & built in")} {PROFILE.locationShort}.</div>
-        <div>{t(lang, "Cập nhật —", "Last updated —")} October 2026 · Set in Geist & JetBrains Mono</div>
+        <div>{t(lang, "Cập nhật —", "Last updated —")} December 2026 · Set in Geist & JetBrains Mono</div>
       </footer>
     </section>);
 

@@ -1,6 +1,6 @@
 # Portfolio
 
-Portfolio và CV của Trần Ngọc Minh Thông — Flutter Mobile & Full-stack Developer.
+Portfolio và CV của Trần Ngọc Minh Thông — Full-stack Developer (Backend · Frontend · Mobile).
 
 - Site: https://tranngocminhthong.github.io/Portfolio/
 - CV online: https://tranngocminhthong.github.io/Portfolio/cv.html
